@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Facturare RO e-Factura PFA și SRL în 2027 — Comparație Cost Real ContApp vs. Oblio vs. SmartBill</title>
+  <meta name="description" content="Compară costul anual pe 2027 pentru sincronizare automată SPV RO e-Factura: Oblio (29 EUR/an), ContApp (25–49 RON/lună cu registre PFA) și SmartBill Gold/Platinum.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://murgionita-rgb.github.io/normacalc-2027/program-efactura-pfa-srl-2027/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 52px; }
+    .brand-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-name { font-weight: 800; font-size: 1.08rem; color: var(--primary); text-decoration: none; }
+    .brand-nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
+    .brand-nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .brand-nav a:hover { color: var(--primary); text-decoration: underline; }
+    .disclosure {
+      background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text);
+      padding: 12px 14px; border-radius: 10px; font-size: 0.87rem; margin-bottom: 18px;
+    }
+    .disclosure a { color: var(--warn-text); font-weight: 600; }
+    header h1 { font-size: 1.66rem; margin: 0 0 10px; letter-spacing: -0.02em; line-height: 1.28; }
+    .aeo-box {
+      background: #eff6ff; border-left: 4px solid var(--primary); padding: 13px 16px;
+      border-radius: 8px; margin-bottom: 20px; font-size: 0.95rem; color: #1e3a8a;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); margin-bottom: 22px;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } header h1 { font-size: 1.35rem; } }
+    .field { margin-bottom: 15px; }
+    .field label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    select {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.92rem; background: #ffffff; color: var(--text);
+    }
+    .result-box { background: var(--ok-bg); border: 1px solid var(--ok-border); border-radius: 10px; padding: 16px; }
+    .result-box h2 { margin: 0 0 10px; font-size: 1.1rem; color: var(--ok-text); }
+    .kpi-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(16,185,129,0.22); font-size: 0.92rem; gap: 10px; }
+    .kpi-row:last-of-type { border-bottom: none; }
+    .gap-highlight { margin-top: 12px; padding: 10px 12px; background: #ffffff; border-radius: 8px; font-weight: 700; color: var(--ok-text); font-size: 0.96rem; }
+    .cta-btn {
+      display: inline-block; margin-top: 14px; width: 100%; text-align: center;
+      background: var(--primary); color: #ffffff; text-decoration: none;
+      font-weight: 600; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem;
+    }
+    .cta-btn:hover { background: var(--primary-hover); }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--text); }
+    .faq-item p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .cluster-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+    @media (max-width: 680px) { .cluster-grid { grid-template-columns: 1fr; } }
+    .cluster-link {
+      display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 9px;
+      background: var(--surface); color: var(--primary); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    }
+    .cluster-link span { display: block; font-weight: 400; font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .cluster-link:hover { border-color: var(--primary); background: #eff6ff; }
+    footer {
+      margin-top: 28px; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border);
+      padding-top: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    footer a { color: var(--muted); font-weight: 600; }
+</style>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Comparator Soft RO e-Factura 2027","url":"https://murgionita-rgb.github.io/normacalc-2027/program-efactura-pfa-srl-2027/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"RON"},"description":"Compară costul anual pe 2027 pentru sincronizare automată SPV RO e-Factura: Oblio (29 EUR/an), ContApp (25–49 RON/lună cu registre PFA) și SmartBill Gold/Platinum."},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Îmi trebuie token USB fizic pe Mac sau Windows pentru RO e-Factura?","acceptedAnswer":{"@type":"Answer","text":"Dacă ai deja accesul SPV configurat (sau conectat prin certificatul contabilului), aplicațiile cloud precum ContApp, Oblio și SmartBill sincronizează facturile prin OAuth ANAF direct din browser, fără să introduci tokenul la fiecare factură."}},{"@type":"Question","name":"De ce nu este suficient pachetul SmartBill Silver pentru automatizare completă?","acceptedAnswer":{"@type":"Answer","text":"Pe planul Silver (~5,84–6,25 EUR + TVA/lună, limitat la 30 facturi), trimiterea în SPV este manuală; sincronizarea automată RO e-Factura pornește de la pachetul Gold."}},{"@type":"Question","name":"Ce se întâmplă în 2027 dacă o firmă activă nu transmite facturile în RO e-Factura?","acceptedAnswer":{"@type":"Answer","text":"Netransmiterea facturilor în termenul legal în sistemul RO e-Factura atrage amenzi contravenționale și risc fiscal major la inspecțiile ANAF."}}]}]</script>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="brand-bar" aria-label="NormaCalc 2027 Navigation">
+      <a class="brand-name" href="https://murgionita-rgb.github.io/normacalc-2027/">NormaCalc 2027 Benchmarks</a>
+      <div class="brand-nav">
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/">Toate Calculatoarele (10)</a>
+        <a href="https://normacalc-2027.pages.dev/calc-ro-pfa-srl-2027/">PFA vs. SRL</a>
+        <a href="https://normacalc-2027.pages.dev/calc-ro-rca-energie-2027/">RCA &amp; Gaze</a>
+        <a href="https://normacalc-2027.pages.dev/quiz-b2b-ai-saas-2027/">B2B SaaS Quiz</a>
+      </div>
+    </nav>
+
+    <div class="disclosure" role="note"><strong>Notă de Transparență și Parteneriat Comercial:</strong> Acest calculator rulează 100% local în browserul tău (0 cookie-uri de tracking). Dacă accesezi simulatoarele extinse sau ofertele partenerilor prin linkurile către <a href="https://normacalc-2027.pages.dev/affiliate-disclosure/">normacalc-2027.pages.dev</a>, putem primi un comision de recomandare fără niciun cost suplimentar pentru tine. Rezultatele sunt estimări informative bazate pe legislația și tarifele publice 2026–2027 și nu înlocuiesc consultanța fiscală sau juridică autorizată.</div>
+
+    <header>
+      <h1>ContApp vs. Oblio vs. SmartBill în 2027: Costul Real pe 12 Luni pentru RO e-Factura Automată (PFA și SRL)</h1>
+    </header>
+
+    <div class="aeo-box">
+      <strong>Sinteză Verificată 2027:</strong> Pentru emiterea și preluarea automată RO e-Factura în 2027, Oblio oferă cel mai mic cost fix anual pentru SRL-uri cu facturi nelimitate și stocuri (29 EUR/an cu TVA inclus), ContApp este optimizat special pentru PFA-uri cu registre contabile și Declarația Unică automată (25–49 RON/lună), iar SmartBill domină integrările complexe e-commerce ERP.
+    </div>
+
+    <section class="card" aria-label="Comparator Soft RO e-Factura 2027">
+      <div class="grid">
+        <div>
+      <div class="field">
+        <label for="c3-type">Forma Juridică & Modul de Contabilitate</label>
+        <select id="c3-type">
+          <option value="pfa_self" selected>PFA / Profesie Liberală (îmi țin singur RJIP + Declarația Unică)</option>
+          <option value="srl_svc">SRL Prestări Servicii / Consultanță (am contabil extern)</option>
+          <option value="srl_ecom">SRL E-Commerce cu Marketplace / ERP complex</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="c3-inv"><span>Facturi Emise pe Lună</span><span id="c3-inv-v">25 facturi/lună</span></label>
+        <input type="range" id="c3-inv" min="2" max="200" step="2" value="25">
+      </div></div>
+        <div class="result-box" aria-live="polite">
+          <h2>Cost Anual Comparat pe 12 Luni (TVA Inclus)</h2>
+          <div class="kpi-row"><span id="r-a-lbl">Option A</span><strong id="r-a-val">-</strong></div>
+          <div class="kpi-row"><span id="r-b-lbl">Option B</span><strong id="r-b-val">-</strong></div>
+          <div class="gap-highlight" id="r-gap">-</div>
+          <a class="cta-btn" href="https://normacalc-2027.pages.dev/calc-ro-pfa-srl-2027/">Simulează Taxele + Costul RO e-Factura pentru PFA sau SRL în 2027 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1.2rem;">Matricea Tarifară Verificată RO e-Factura (2026–2027)</h2>
+      <table><thead><tr><th>Platformă</th><th>Preț e-Factura SPV Automată</th><th>Cost 12 Luni</th><th>Avantaj Decisiv</th></tr></thead><tbody>
+      <tr><td><strong>ContApp</strong></td><td>25 RON/lună (Facturare) · 49 RON/lună (Contabilitate PFA)</td><td>300 – 588 RON/an</td><td>Generează automat RJIP, REF și Declarația Unică PFA; 30 zile gratuit fără card</td></tr>
+      <tr><td><strong>Oblio</strong></td><td>29 EUR/an (TVA inclus; 0 EUR &le;3 doc/lună după anul 1)</td><td>~145 RON/an</td><td>Facturi, utilizatori și gestiune stocuri nelimitate la preț fix anual</td></tr>
+      <tr><td><strong>SmartBill</strong></td><td>Gold ~8,62–9,22 EUR/lună + TVA (Silver are trimitere manuală)</td><td>~615 – 750 RON/an</td><td>Integrări avansate e-commerce, POS, bănci și ecosistem contabil extins</td></tr>
+    </tbody></table>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1.2rem;">Întrebări Frecvente ( Metodologie 2027 )</h2>
+      <div class="faq-item"><h3>Îmi trebuie token USB fizic pe Mac sau Windows pentru RO e-Factura?</h3><p>Dacă ai deja accesul SPV configurat (sau conectat prin certificatul contabilului), aplicațiile cloud precum ContApp, Oblio și SmartBill sincronizează facturile prin OAuth ANAF direct din browser, fără să introduci tokenul la fiecare factură.</p></div><div class="faq-item"><h3>De ce nu este suficient pachetul SmartBill Silver pentru automatizare completă?</h3><p>Pe planul Silver (~5,84–6,25 EUR + TVA/lună, limitat la 30 facturi), trimiterea în SPV este manuală; sincronizarea automată RO e-Factura pornește de la pachetul Gold.</p></div><div class="faq-item"><h3>Ce se întâmplă în 2027 dacă o firmă activă nu transmite facturile în RO e-Factura?</h3><p>Netransmiterea facturilor în termenul legal în sistemul RO e-Factura atrage amenzi contravenționale și risc fiscal major la inspecțiile ANAF.</p></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1.15rem;">Alte Calculatoare și Comparatoare NormaCalc 2027</h2>
+      <div class="cluster-grid"><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/pfa-vs-srl-calculator-2027/">Calculator PFA vs. SRL Micro 2027<span>Dividende 16%, plafon micro 100.000 EUR, CAS 12/24 și CASS 6..72 salarii (4.325 RON).</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/calculator-rca-kw-baar-2027/">Calculator RCA 2027 după kW & BAAR<span>Tarifele oficiale ASF pe putere motor P.2 (kW), B/IF vs. județe și pragul BAAR × 1,36.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/simulator-factura-gaze-dupa-plafonare-2027/">Simulator Factură Gaze Post-31 Martie 2027<span>Impactul expirării plafonului de 0,31 RON/kWh pe consum în mc/kWh la apartament și casă.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/cont-bancar-pfa-srl-comisioane-zero-2027/">Cont Bancar PFA & SRL cu 0 Comisioane (2027)<span>Salt Bank Business (prag 5.000 RON) vs. Revolut Business Basic vs. BT Go & ING.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/clickup-vs-notion-agency-cost-2027/">ClickUp vs. Notion Agency Cost Calculator (2027)<span>Compare 10-seat agency pricing: ClickUp Core/Business ($9–$19) vs. Notion Plus/Business ($10–$20 w/ AI).</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/freshbooks-vs-quickbooks-freelancer-calculator-2027/">FreshBooks vs. QuickBooks Freelancer Calculator (2027)<span>Spot the 6-client crossover: FreshBooks Lite ($23) & Plus ($43) vs. QuickBooks Simple Start ($38).</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/cheaper-semrush-alternative-small-agencies-2027/">Cheaper Semrush Alternatives Calculator (2027)<span>Semrush ($139–$299/mo) vs. SE Ranking Core ($103.20/mo annual) & Mangools ($29.90/mo) no-card trials.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/brevo-vs-mailchimp-10k-contacts-calculator-2027/">Brevo vs. Mailchimp 10k Contacts Calculator (2027)<span>Send-volume billing ($17–$97/mo) vs. stored-contact billing (~$110–$135/mo) at 10,000+ subscribers.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/deel-vs-remote-contractor-cost-2027/">Deel vs. Remote Contractor Cost Estimator (2027)<span>Compare Remote ($29/contractor/mo) vs. Deel ($49/contractor/mo) & $99/$325 indemnity shields.</span></a></div>
+    </section>
+
+    <section class="card" aria-label="Downloadable PDF Slide Deck">
+      <h2 style="margin-top:0;font-size:1.14rem;">[PDF] Ghidul Matematic PFA vs. SRL Micro, RO e-Factura & Conturi Business 0 Lei (2027 — 6 Slide-uri)</h2>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--muted);">Slide deck vectorial 16:9 cu tabelele complete 108.000 / 240.000 / 420.000 RON, dividende 16%, salariu minim 4.325 RON și comparativul ContApp vs. Oblio vs. SmartBill.</p>
+      <a href="https://murgionita-rgb.github.io/normacalc-2027/downloads/normacalc-2027-ghid-pfa-vs-srl-efactura.pdf" style="display:inline-block;padding:10px 16px;border:1px solid var(--primary);border-radius:8px;color:var(--primary);font-weight:700;text-decoration:none;font-size:0.9rem;background:#eff6ff;">Descarcă Ghidul Complet PDF (6 Slide-uri 16:9) →</a>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 NormaCalc Open Benchmarks. Client-side HTML5 utility (<code>0</code> cookies, <code>0</code> external scripts). Updated: 2026-12-28.</span>
+      <span>
+        <a href="https://normacalc-2027.pages.dev/">NormaCalc Portal</a> &middot;
+        <a href="https://normacalc-2027.pages.dev/affiliate-disclosure/">Affiliate Disclosure</a> &middot;
+        <a href="https://normacalc-2027.pages.dev/privacy/">Privacy Policy</a>
+      </span>
+    </footer>
+  </div>
+  <script>(function(){
+      var tEl = document.getElementById("c3-type"), iEl = document.getElementById("c3-inv");
+      function run(){
+        var inv = Number(iEl.value), t = tEl.value;
+        document.getElementById("c3-inv-v").textContent = inv + " facturi/lună";
+        var oblioYr = inv <= 3 ? 0 : 145;
+        var contappYr = t === "pfa_self" ? 49 * 12 : 25 * 12;
+        var sbMoEur = inv <= 100 ? 9.22 : 10.51;
+        var sbYr = Math.round(sbMoEur * 1.19 * 5.0 * 12);
+        document.getElementById("r-a-lbl").textContent = t === "pfa_self" ? "ContApp Contabilitate PFA (e-Factura + RJIP + DU)" : "Oblio Nelimitat (29 EUR/an cu stocuri)";
+        document.getElementById("r-a-val").textContent = (t === "pfa_self" ? contappYr : oblioYr) + " RON / an";
+        document.getElementById("r-b-lbl").textContent = "SmartBill " + (inv <= 100 ? "Gold" : "Platinum") + " (e-Factura SPV automată)";
+        document.getElementById("r-b-val").textContent = "~" + sbYr + " RON / an";
+        var rec = t === "pfa_self"
+          ? "Recomandare PFA: ContApp (588 RON/an) înlocuiește contabilul lunar de 250–350 RON/lună (economie >2.400 RON/an)"
+          : (t === "srl_svc" ? "Recomandare SRL: Oblio (~145 RON/an) economisește ~" + (sbYr - oblioYr) + " RON/an față de pachetele ERP" : "Recomandare E-Commerce: SmartBill Gold/Gestiune sau Oblio API în funcție de conectorii magazinului");
+        document.getElementById("r-gap").textContent = rec;
+      }
+      [tEl, iEl].forEach(function(x){ x.addEventListener("input", run); x.addEventListener("change", run); });
+      run();})();</script>
+</body>
+</html>

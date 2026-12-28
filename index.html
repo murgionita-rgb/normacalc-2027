@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NormaCalc 2027 — Open B2B SaaS, Fiscal &amp; Energy Cost Benchmarks</title>
+  <meta name="description" content="Free client-side 2027 cost calculators: ClickUp vs Notion team seats, Brevo vs Mailchimp 10k contacts, Remote vs Deel contractors, and Romania PFA vs SRL Micro 2027.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://murgionita-rgb.github.io/normacalc-2027/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .brand-nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .brand-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .brand-nav a:hover { color: var(--primary); text-decoration: underline; }
+    .disclosure {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+    .disclosure a { color: var(--warn-text); font-weight: 600; }
+    header h1 {
+      font-size: 1.68rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .panel.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.35rem; }
+    }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+    select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .result-box {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .result-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      color: var(--ok-text);
+    }
+    .kpi-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(16, 185, 129, 0.22);
+      font-size: 0.92rem;
+    }
+    .kpi-row:last-of-type { border-bottom: none; }
+    .gap-highlight {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border-radius: 8px;
+      font-weight: 700;
+      color: var(--ok-text);
+      font-size: 0.98rem;
+    }
+    .cta-btn {
+      display: inline-block;
+      margin-top: 14px;
+      width: 100%;
+      text-align: center;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .cta-btn:hover { background: var(--primary-hover); }
+    .suite-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    @media (max-width: 760px) {
+      .suite-cards { grid-template-columns: 1fr; }
+    }
+    .suite-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .suite-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    .suite-card p {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .suite-card a {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+    .suite-card a:hover { text-decoration: underline; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 22px;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: #f1f5f9; font-weight: 700; }
+    footer {
+      margin-top: 28px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--muted); font-weight: 600; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NormaCalc 2027 — Open B2B SaaS & Fiscal Cost Benchmarks",
+    "url": "https://murgionita-rgb.github.io/normacalc-2027/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Open client-side pricing and fiscal calculators comparing 2027 B2B SaaS tiers (ClickUp vs Notion, Brevo vs Mailchimp, Remote vs Deel) and Romanian PFA vs SRL Micro 2027 tax thresholds."
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="brand-bar" aria-label="NormaCalc Suite Navigation">
+      <a class="brand-name" href="https://normacalc-2027.pages.dev/">NormaCalc 2027</a>
+      <div class="brand-nav">
+        <a href="https://normacalc-2027.pages.dev/quiz-b2b-ai-saas-2027/">B2B SaaS Diagnostic</a>
+        <a href="https://normacalc-2027.pages.dev/calc-ro-pfa-srl-2027/">PFA vs. SRL 2027</a>
+        <a href="https://normacalc-2027.pages.dev/calc-ro-rca-energie-2027/">RCA &amp; Gaze 2027</a>
+      </div>
+    </nav>
+
+    <div class="disclosure" role="note">
+      <strong>Transparency &amp; Commercial Disclosure:</strong>
+      NormaCalc 2027 runs 100% client-side in your browser without tracking cookies. When you continue to our full interactive calculators or partner trials on <a href="https://normacalc-2027.pages.dev/affiliate-disclosure/">normacalc-2027.pages.dev</a>, we may earn a referral commission at no extra cost to you. All outputs are informational estimates based on public 2026–2027 tariffs and legislation and do not constitute certified accounting, legal, or financial advice.
+    </div>
+
+    <header>
+      <h1>NormaCalc 2027 — Open B2B SaaS &amp; Fiscal Cost Estimators</h1>
+      <p>Instant client-side TCO benchmarks for B2B software stacks (US/EU) and 2027 Romanian PFA vs. SRL Micro fiscal thresholds.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Calculator Selection">
+      <button class="tab-btn" role="tab" id="tab-saas-btn" aria-selected="true" aria-controls="panel-saas">1. B2B SaaS Stack Estimator (EN 2027)</button>
+      <button class="tab-btn" role="tab" id="tab-ro-btn" aria-selected="false" aria-controls="panel-ro">2. Simulator PFA vs. SRL Micro 2027 (RO)</button>
+    </div>
+
+    <section id="panel-saas" class="panel active" role="tabpanel" aria-labelledby="tab-saas-btn">
+      <div class="grid">
+        <div>
+          <div class="field">
+            <label for="saas-mode">Comparison Module</label>
+            <select id="saas-mode">
+              <option value="pm">Workspace PM: ClickUp vs. Notion (2027 Tiers)</option>
+              <option value="email">Email 10k+ Contacts: Brevo vs. Mailchimp</option>
+              <option value="eor">Global Contractors: Remote ($29) vs. Deel ($49)</option>
+            </select>
+          </div>
+
+          <div class="field" id="seats-wrap">
+            <label for="saas-seats"><span>Active Team Seats / Contractors</span><span id="saas-seats-val">10</span></label>
+            <input type="range" id="saas-seats" min="1" max="50" step="1" value="10">
+          </div>
+
+          <div class="field" id="emails-wrap" style="display:none;">
+            <label for="saas-sends"><span>Monthly Emails Sent (10,000 Stored Contacts)</span><span id="saas-sends-val">20,000</span></label>
+            <input type="range" id="saas-sends" min="10000" max="100000" step="10000" value="20000">
+          </div>
+
+          <div class="field">
+            <label for="saas-billing">Billing Cadence</label>
+            <select id="saas-billing">
+              <option value="annual">Annual Billing (Standard 2027 Discounted Rate)</option>
+              <option value="monthly">Month-to-Month Billing</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="result-box" aria-live="polite">
+          <h2 id="saas-res-title">12-Month Cost Breakdown</h2>
+          <div class="kpi-row"><span id="saas-opt-a-label">Option A</span><strong id="saas-opt-a-val">$0/yr</strong></div>
+          <div class="kpi-row"><span id="saas-opt-b-label">Option B</span><strong id="saas-opt-b-val">$0/yr</strong></div>
+          <div class="gap-highlight" id="saas-gap-text">Annual Savings Difference: $0/yr</div>
+          <a id="saas-cta" class="cta-btn" href="https://normacalc-2027.pages.dev/quiz-b2b-ai-saas-2027/">Open Full 30-Second B2B &amp; AI SaaS Cost Diagnostic &rarr;</a>
+        </div>
+      </div>
+
+      <table id="methodology-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Platform A (Verified 2026/2027 Tariff)</th>
+            <th>Platform B (Verified 2026/2027 Tariff)</th>
+            <th>Primary Cost Driver</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Project &amp; Docs</strong></td>
+            <td>ClickUp Core: $9/user/mo annual ($12 monthly); Business Plus: $19 annual</td>
+            <td>Notion Plus: $10/user/mo annual ($12 monthly); Business (w/ AI): $20 annual</td>
+            <td>Bundled AI seats vs. native task automations</td>
+          </tr>
+          <tr>
+            <td><strong>Email (10k List)</strong></td>
+            <td>Brevo Starter/Standard: $17–$56/mo (Starter) or $35–$97/mo (Standard) by send volume</td>
+            <td>Mailchimp Essentials: ~$110/mo list; Standard: ~$135/mo list at 10,000 contacts</td>
+            <td>Stored contacts tier vs. actual monthly send volume</td>
+          </tr>
+          <tr>
+            <td><strong>Contractors</strong></td>
+            <td>Remote Contractor Management: $29 / active contractor / mo</td>
+            <td>Deel Contractor Management: $49 / active contractor / mo</td>
+            <td>$240/yr delta per active contractor on base tier</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="panel-ro" class="panel" role="tabpanel" aria-labelledby="tab-ro-btn">
+      <div class="grid">
+        <div>
+          <div class="field">
+            <label for="ro-gross"><span>Venit Brut Facturat Anual (RON)</span><span id="ro-gross-val">240.000 RON</span></label>
+            <input type="range" id="ro-gross" min="60000" max="600000" step="10000" value="240000">
+          </div>
+          <div class="field">
+            <label for="ro-exp"><span>Cheltuieli Deductibile Anuale fără Salariat (RON)</span><span id="ro-exp-val">24.000 RON</span></label>
+            <input type="range" id="ro-exp" min="0" max="150000" step="5000" value="24000">
+          </div>
+          <div class="field">
+            <label for="ro-eur">Curs Referință Plafon Micro 100.000 EUR</label>
+            <select id="ro-eur">
+              <option value="5.00">5,00 RON / EUR (Plafon Micro = 500.000 RON)</option>
+              <option value="4.98">4,98 RON / EUR (Plafon Micro = 498.000 RON)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="result-box" aria-live="polite">
+          <h2>Bani Net în Mână (Regim Fiscal 2027)</h2>
+          <div class="kpi-row"><span>PFA Sistem Real (CAS 12/24 · CASS max 72 salarii)</span><strong id="ro-pfa-net">0 RON</strong></div>
+          <div class="kpi-row"><span id="ro-srl-label">SRL Micro 1% + Salariat Minim + Dividende 16%</span><strong id="ro-srl-net">0 RON</strong></div>
+          <div class="gap-highlight" id="ro-gap-text">Diferență anuală netă: 0 RON</div>
+          <a id="ro-cta" class="cta-btn" href="https://normacalc-2027.pages.dev/calc-ro-pfa-srl-2027/">Deschide Calculatorul Complet PFA vs. SRL &amp; RO e-Factura 2027 &rarr;</a>
+        </div>
+      </div>
+
+      <table id="ro-methodology-table">
+        <thead>
+          <tr>
+            <th>Parametru Fiscal 2027</th>
+            <th>PFA Sistem Real</th>
+            <th>SRL Microîntreprindere / Profit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Salariu minim referință</strong></td>
+            <td>4.325 RON/lună (1 ian. 2027)</td>
+            <td>1 salariat normă întreagă obligatoriu pt. Micro (cost total firmă ~53.068 RON/an, net salariat 2.699 RON/lună = 32.388 RON/an)</td>
+          </tr>
+          <tr>
+            <td><strong>Impozit bază</strong></td>
+            <td>10% pe venitul net (după CAS și CASS deductibile)</td>
+            <td>1% pe cifra de afaceri sub 100.000 EUR; peste plafon: 16% impozit pe profit</td>
+          </tr>
+          <tr>
+            <td><strong>CAS / Dividende</strong></td>
+            <td>CAS 25% la 12 salarii (12.975 RON) sau 24 salarii (25.950 RON)</td>
+            <td>Impozit pe dividende 16% + CASS pe dividende la plafoanele de 6 / 12 / 24 salarii minime</td>
+          </tr>
+          <tr>
+            <td><strong>CASS Sănătate (10%)</strong></td>
+            <td>10% la venitul net, minim 6 salarii (2.595 RON), plafon maxim 72 salarii (31.140 RON)</td>
+            <td>Pe dividende: 2.595 RON (6 sal.), 5.190 RON (12 sal.) sau max. 10.380 RON (24 sal.)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="suite-cards" aria-label="Full NormaCalc 2027 Interactive Calculators">
+      <div class="suite-card">
+        <h3>PFA vs. SRL Micro &amp; e-Factura 2027</h3>
+        <p>Detailed Romanian net-income breakdown factoring 16% dividend tax, 4,325 RON minimum wage, accountant overhead, and SPV e-Factura invoicing.</p>
+        <a href="https://normacalc-2027.pages.dev/calc-ro-pfa-srl-2027/">Launch Full Fiscal Calculator &rarr;</a>
+      </div>
+      <div class="suite-card">
+        <h3>RCA 2027 (kW / BAAR) &amp; Natural Gas</h3>
+        <p>Check official ASF kW reference tariffs, BAAR 1.36x high-risk cap eligibility, and post-March 31, 2027 household gas bill scenarios.</p>
+        <a href="https://normacalc-2027.pages.dev/calc-ro-rca-energie-2027/">Launch RCA &amp; Energy Simulator &rarr;</a>
+      </div>
+      <div class="suite-card">
+        <h3>B2B &amp; AI SaaS Cost Diagnostic</h3>
+        <p>30-second 4-step workflow and budget diagnostic comparing verified 2027 team pricing and no-credit-card trial options.</p>
+        <a href="https://normacalc-2027.pages.dev/quiz-b2b-ai-saas-2027/">Launch 30-Second SaaS Quiz &rarr;</a>
+      </div>
+    </div>
+
+
+    <section class="panel active" style="margin-top:22px;" aria-label="10 Dedicated 2027 Cost Calculators">
+      <h2 style="margin:0 0 8px;font-size:1.22rem;">All 10 Dedicated 2027 Cost &amp; Fiscal Benchmarks</h2>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">Direct single-purpose calculators with verified 2026–2027 tariff tables and FAQ structured data:</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/pfa-vs-srl-calculator-2027/" style="display:block;padding:12px 14px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--primary);font-weight:600;font-size:0.9rem;background:#ffffff;">Calculator PFA vs. SRL Micro 2027<span style="display:block;color:var(--muted);font-weight:400;font-size:0.82rem;margin-top:3px;">Dividende 16%, plafon micro 100.000 EUR, CAS 12/24 și CASS 6..72 salarii (4.325 RON).</span></a>
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/calculator-rca-kw-baar-2027/" style="display:block;padding:12px 14px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--primary);font-weight:600;font-size:0.9rem;background:#ffffff;">Calculator RCA 2027 după kW & BAAR<span style="display:block;color:var(--muted);font-weight:400;font-size:0.82rem;margin-top:3px;">Tarifele oficiale ASF pe putere motor P.2 (kW), B/IF vs. județe și pragul BAAR × 1,36.</span></a>
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/program-efactura-pfa-srl-2027/" style="display:block;padding:12px 14px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--primary);font-weight:600;font-size:0.9rem;background:#ffffff;">Comparator Soft RO e-Factura 2027<span style="display:block;color:var(--muted);font-weight:400;font-size:0.82rem;margin-top:3px;">ContApp (25–49 RON/lună) vs. Oblio (29 EUR/an) vs. SmartBill Gold pentru PFA și SRL.</span></a>
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/simulator-factura-gaze-dupa-plafonare-2027/" style="display:block;padding:12px 14px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--primary);font-weight:600;font-size:0.9rem;background:#ffffff;">Simulator Factură Gaze Post-31 Martie 2027<span style="display:block;color:var(--muted);font-weight:400;font-size:0.82rem;margin-top:3px;">Impactul expirării plafonului de 0,31 RON/kWh pe consum în mc/kWh la apartament și casă.</span></a>
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/cont-bancar-pfa-srl-comisioane-zero-2027/" style="display:block;padding:12px 14px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--primary);font-weight:600;font-size:0.9rem;background:#ffffff;">Cont Bancar PFA & SRL cu 0 Comisioane (2027)<span style="display:block;color:var(--muted);font-weight:400;font-size:0.82rem;margin-top:3px;">Salt Bank Business (prag 5.000 RON) vs. Revolut Business Basic vs. BT Go & ING.</span></a>
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/clickup-vs-notion-agency-cost-2027/" style="display:block;padding:12px 14px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--primary);font-weight:600;font-size:0.9rem;background:#ffffff;">ClickUp vs. Notion Agency Cost Calculator (2027)<span style="display:block;color:var(--muted);font-weight:400;font-size:0.82rem;margin-top:3px;">Compare 10-seat agency pricing: ClickUp Core/Business ($9–$19) vs. Notion Plus/Business ($10–$20 w/ AI).</span></a>
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/freshbooks-vs-quickbooks-freelancer-calculator-2027/" style="display:block;padding:12px 14px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--primary);font-weight:600;font-size:0.9rem;background:#ffffff;">FreshBooks vs. QuickBooks Freelancer Calculator (2027)<span style="display:block;color:var(--muted);font-weight:400;font-size:0.82rem;margin-top:3px;">Spot the 6-client crossover: FreshBooks Lite ($23) & Plus ($43) vs. QuickBooks Simple Start ($38).</span></a>
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/cheaper-semrush-alternative-small-agencies-2027/" style="display:block;padding:12px 14px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--primary);font-weight:600;font-size:0.9rem;background:#ffffff;">Cheaper Semrush Alternatives Calculator (2027)<span style="display:block;color:var(--muted);font-weight:400;font-size:0.82rem;margin-top:3px;">Semrush ($139–$299/mo) vs. SE Ranking Core ($103.20/mo annual) & Mangools ($29.90/mo) no-card trials.</span></a>
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/brevo-vs-mailchimp-10k-contacts-calculator-2027/" style="display:block;padding:12px 14px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--primary);font-weight:600;font-size:0.9rem;background:#ffffff;">Brevo vs. Mailchimp 10k Contacts Calculator (2027)<span style="display:block;color:var(--muted);font-weight:400;font-size:0.82rem;margin-top:3px;">Send-volume billing ($17–$97/mo) vs. stored-contact billing (~$110–$135/mo) at 10,000+ subscribers.</span></a>
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/deel-vs-remote-contractor-cost-2027/" style="display:block;padding:12px 14px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--primary);font-weight:600;font-size:0.9rem;background:#ffffff;">Deel vs. Remote Contractor Cost Estimator (2027)<span style="display:block;color:var(--muted);font-weight:400;font-size:0.82rem;margin-top:3px;">Compare Remote ($29/contractor/mo) vs. Deel ($49/contractor/mo) & $99/$325 indemnity shields.</span></a>
+      </div>
+    </section>
+
+
+    <section class="panel active" style="margin-top:22px;" aria-label="2027 Benchmark PDF Slide Decks">
+      <h2 style="margin:0 0 8px;font-size:1.22rem;">[PDF] 2027 Benchmark Slide Decks (Free Vector Downloads)</h2>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">Printable 6-slide executive summaries with verified 2026–2027 formulas and comparison matrices:</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/downloads/normacalc-2027-ghid-pfa-vs-srl-efactura.pdf" style="display:block;padding:13px 15px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--primary);font-weight:700;font-size:0.9rem;background:#f8fafc;">[PDF] Ghidul Matematic PFA vs. SRL Micro, RO e-Factura & Conturi Business 0 Lei (2027 — 6 Slide-uri)<span style="display:block;color:var(--muted);font-weight:400;font-size:0.82rem;margin-top:4px;">Slide deck vectorial 16:9 cu tabelele complete 108.000 / 240.000 / 420.000 RON, dividende 16%, salariu minim 4.325 RON și comparativul ContApp vs. Oblio vs. SmartBill.</span></a>
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/downloads/normacalc-2027-ghid-rca-kw-baar-si-gaze.pdf" style="display:block;padding:13px 15px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--primary);font-weight:700;font-size:0.9rem;background:#f8fafc;">[PDF] Ghidul RCA 2027 după Puterea în kW (P.2), Formula BAAR (× 1,36) & Gaze Post-Plafonare (6 Slide-uri)<span style="display:block;color:var(--muted);font-weight:400;font-size:0.82rem;margin-top:4px;">Grila oficială ASF B0 pe grupe de kW (București-Ilfov vs. județe), pașii pentru dosarul BAAR și simularea facturii de gaze după 31 martie 2027.</span></a>
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/downloads/normacalc-2027-b2b-ai-saas-cost-audit-deck.pdf" style="display:block;padding:13px 15px;border:1px solid var(--border);border-radius:9px;text-decoration:none;color:var(--primary);font-weight:700;font-size:0.9rem;background:#f8fafc;">[PDF] 2027 B2B & AI SaaS Total Cost of Ownership (TCO) Audit Deck (6 Executive Slides)<span style="display:block;color:var(--muted);font-weight:400;font-size:0.82rem;margin-top:4px;">Side-by-side 2027 renewal math covering ClickUp vs. Notion, FreshBooks vs. QuickBooks (6-client cap), Semrush alternatives, Brevo vs. Mailchimp (10k), and Remote vs. Deel.</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 NormaCalc Open Benchmarks. Static HTML5 client-side micro-tool (<code>0</code> cookies, <code>0</code> external trackers). Methodology updated: 2026-12-28.</span>
+      <span>
+        <a href="https://normacalc-2027.pages.dev/">Portal</a> &middot;
+        <a href="https://normacalc-2027.pages.dev/affiliate-disclosure/">Affiliate Disclosure</a> &middot;
+        <a href="https://normacalc-2027.pages.dev/privacy/">Privacy Policy</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var tabSaasBtn = document.getElementById("tab-saas-btn");
+      var tabRoBtn = document.getElementById("tab-ro-btn");
+      var panelSaas = document.getElementById("panel-saas");
+      var panelRo = document.getElementById("panel-ro");
+
+      function switchTab(target) {
+        var isSaas = target === "saas";
+        tabSaasBtn.setAttribute("aria-selected", isSaas ? "true" : "false");
+        tabRoBtn.setAttribute("aria-selected", isSaas ? "false" : "true");
+        panelSaas.classList.toggle("active", isSaas);
+        panelRo.classList.toggle("active", !isSaas);
+      }
+      tabSaasBtn.addEventListener("click", function () { switchTab("saas"); });
+      tabRoBtn.addEventListener("click", function () { switchTab("ro"); });
+
+      var saasMode = document.getElementById("saas-mode");
+      var saasSeats = document.getElementById("saas-seats");
+      var saasSeatsVal = document.getElementById("saas-seats-val");
+      var saasSends = document.getElementById("saas-sends");
+      var saasSendsVal = document.getElementById("saas-sends-val");
+      var saasBilling = document.getElementById("saas-billing");
+      var seatsWrap = document.getElementById("seats-wrap");
+      var emailsWrap = document.getElementById("emails-wrap");
+
+      function updateSaas() {
+        var mode = saasMode.value;
+        var seats = Number(saasSeats.value);
+        var sends = Number(saasSends.value);
+        var annual = saasBilling.value === "annual";
+        saasSeatsVal.textContent = String(seats);
+        saasSendsVal.textContent = sends.toLocaleString("en-US");
+
+        seatsWrap.style.display = mode === "email" ? "none" : "block";
+        emailsWrap.style.display = mode === "email" ? "block" : "none";
+
+        var labelA = "";
+        var labelB = "";
+        var costAYr = 0;
+        var costBYr = 0;
+
+        if (mode === "pm") {
+          var cuRate = annual ? 12 : 19;
+          var noRate = annual ? 20 : 24;
+          labelA = "ClickUp Business (" + seats + " seats @ $" + cuRate + "/mo)";
+          labelB = "Notion Business w/ AI (" + seats + " seats @ $" + noRate + "/mo)";
+          costAYr = seats * cuRate * 12;
+          costBYr = seats * noRate * 12;
+        } else if (mode === "email") {
+          var brevoMo = sends <= 10000 ? 35 : (sends <= 20000 ? 55 : (sends <= 50000 ? 97 : 145));
+          if (annual) brevoMo = Math.round(brevoMo * 0.9);
+          var mcMo = 135;
+          labelA = "Brevo Standard (10k contacts, " + (sends / 1000) + "k sends/mo)";
+          labelB = "Mailchimp Standard (10k stored contacts tier)";
+          costAYr = brevoMo * 12;
+          costBYr = mcMo * 12;
+        } else {
+          labelA = "Remote Contractor Mgmt (" + seats + " active @ $29/mo)";
+          labelB = "Deel Contractor Mgmt (" + seats + " active @ $49/mo)";
+          costAYr = seats * 29 * 12;
+          costBYr = seats * 49 * 12;
+        }
+
+        document.getElementById("saas-opt-a-label").textContent = labelA;
+        document.getElementById("saas-opt-b-label").textContent = labelB;
+        document.getElementById("saas-opt-a-val").textContent = "$" + costAYr.toLocaleString("en-US") + "/yr";
+        document.getElementById("saas-opt-b-val").textContent = "$" + costBYr.toLocaleString("en-US") + "/yr";
+
+        var diff = Math.abs(costBYr - costAYr);
+        var winner = costAYr <= costBYr ? labelA.split(" (")[0] : labelB.split(" (")[0];
+        document.getElementById("saas-gap-text").textContent =
+          "12-Month Savings with " + winner + ": $" + diff.toLocaleString("en-US") + "/yr";
+      }
+
+      [saasMode, saasSeats, saasSends, saasBilling].forEach(function (el) {
+        el.addEventListener("input", updateSaas);
+        el.addEventListener("change", updateSaas);
+      });
+
+      var roGross = document.getElementById("ro-gross");
+      var roExp = document.getElementById("ro-exp");
+      var roEur = document.getElementById("ro-eur");
+
+      function fmtRon(n) {
+        return Math.round(n).toLocaleString("ro-RO") + " RON";
+      }
+
+      function updateRo() {
+        var gross = Number(roGross.value);
+        var exp = Math.min(Number(roExp.value), gross * 0.8);
+        var eurRate = Number(roEur.value);
+        document.getElementById("ro-gross-val").textContent = fmtRon(gross);
+        document.getElementById("ro-exp-val").textContent = fmtRon(exp);
+
+        var MIN_WAGE = 4325;
+        var pfaBase = Math.max(0, gross - exp);
+
+        var cas = 0;
+        if (pfaBase >= 24 * MIN_WAGE) cas = 24 * MIN_WAGE * 0.25;
+        else if (pfaBase >= 12 * MIN_WAGE) cas = 12 * MIN_WAGE * 0.25;
+
+        var cassMin = 6 * MIN_WAGE * 0.10;
+        var cassMax = 72 * MIN_WAGE * 0.10;
+        var cass = pfaBase > 0 ? Math.min(cassMax, Math.max(cassMin, pfaBase * 0.10)) : 0;
+
+        var taxablePfa = Math.max(0, pfaBase - cas - cass);
+        var pfaIncomeTax = taxablePfa * 0.10;
+        var pfaNet = pfaBase - cas - cass - pfaIncomeTax;
+
+        var microCapRon = 100000 * eurRate;
+        var isMicro = gross <= microCapRon;
+        var empEmployerCostYr = Math.round(MIN_WAGE * 1.0225 * 12);
+        var empNetYr = 2699 * 12;
+
+        var corpTax = 0;
+        if (isMicro) {
+          corpTax = gross * 0.01;
+          document.getElementById("ro-srl-label").textContent = "SRL Micro 1% + Salariat + Dividende 16%";
+        } else {
+          var srlProfitBeforeTax = Math.max(0, gross - exp - empEmployerCostYr);
+          corpTax = srlProfitBeforeTax * 0.16;
+          document.getElementById("ro-srl-label").textContent = "SRL Impozit Profit 16% (Peste 100k EUR) + Dividende 16%";
+        }
+
+        var distributableGrossDiv = Math.max(0, gross - exp - empEmployerCostYr - corpTax);
+        var divTax16 = distributableGrossDiv * 0.16;
+        var netDivBeforeCass = distributableGrossDiv - divTax16;
+
+        var divCass = 0;
+        if (netDivBeforeCass >= 24 * MIN_WAGE) divCass = 24 * MIN_WAGE * 0.10;
+        else if (netDivBeforeCass >= 12 * MIN_WAGE) divCass = 12 * MIN_WAGE * 0.10;
+        else if (netDivBeforeCass >= 6 * MIN_WAGE) divCass = 6 * MIN_WAGE * 0.10;
+
+        var srlTotalOwnerNet = empNetYr + Math.max(0, netDivBeforeCass - divCass);
+
+        document.getElementById("ro-pfa-net").textContent = fmtRon(pfaNet);
+        document.getElementById("ro-srl-net").textContent = fmtRon(srlTotalOwnerNet);
+
+        var roDiff = Math.abs(pfaNet - srlTotalOwnerNet);
+        var roWinner = pfaNet >= srlTotalOwnerNet ? "PFA Sistem Real" : (isMicro ? "SRL Micro 1%" : "SRL Profit");
+        document.getElementById("ro-gap-text").textContent =
+          "Avantaj anual " + roWinner + ": +" + fmtRon(roDiff) + " net în mână (inclusiv salariul net din SRL)";
+      }
+
+      [roGross, roExp, roEur].forEach(function (el) {
+        el.addEventListener("input", updateRo);
+        el.addEventListener("change", updateRo);
+      });
+
+      updateSaas();
+      updateRo();
+    })();
+  </script>
+</body>
+</html>

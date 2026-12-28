@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator PFA vs. SRL Micro în 2027 — Dividende 16%, Plafon 100.000 EUR și Salariu Minim 4.325 RON</title>
+  <meta name="description" content="Calculează gratuit venitul net în mână pe 2027: PFA Sistem Real (CAS 12/24, CASS max 72 salarii) vs. SRL Micro 1% cu salariat obligatoriu și impozit dividende 16%.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://murgionita-rgb.github.io/normacalc-2027/pfa-vs-srl-calculator-2027/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 52px; }
+    .brand-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-name { font-weight: 800; font-size: 1.08rem; color: var(--primary); text-decoration: none; }
+    .brand-nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
+    .brand-nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .brand-nav a:hover { color: var(--primary); text-decoration: underline; }
+    .disclosure {
+      background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text);
+      padding: 12px 14px; border-radius: 10px; font-size: 0.87rem; margin-bottom: 18px;
+    }
+    .disclosure a { color: var(--warn-text); font-weight: 600; }
+    header h1 { font-size: 1.66rem; margin: 0 0 10px; letter-spacing: -0.02em; line-height: 1.28; }
+    .aeo-box {
+      background: #eff6ff; border-left: 4px solid var(--primary); padding: 13px 16px;
+      border-radius: 8px; margin-bottom: 20px; font-size: 0.95rem; color: #1e3a8a;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); margin-bottom: 22px;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } header h1 { font-size: 1.35rem; } }
+    .field { margin-bottom: 15px; }
+    .field label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    select {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.92rem; background: #ffffff; color: var(--text);
+    }
+    .result-box { background: var(--ok-bg); border: 1px solid var(--ok-border); border-radius: 10px; padding: 16px; }
+    .result-box h2 { margin: 0 0 10px; font-size: 1.1rem; color: var(--ok-text); }
+    .kpi-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(16,185,129,0.22); font-size: 0.92rem; gap: 10px; }
+    .kpi-row:last-of-type { border-bottom: none; }
+    .gap-highlight { margin-top: 12px; padding: 10px 12px; background: #ffffff; border-radius: 8px; font-weight: 700; color: var(--ok-text); font-size: 0.96rem; }
+    .cta-btn {
+      display: inline-block; margin-top: 14px; width: 100%; text-align: center;
+      background: var(--primary); color: #ffffff; text-decoration: none;
+      font-weight: 600; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem;
+    }
+    .cta-btn:hover { background: var(--primary-hover); }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--text); }
+    .faq-item p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .cluster-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+    @media (max-width: 680px) { .cluster-grid { grid-template-columns: 1fr; } }
+    .cluster-link {
+      display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 9px;
+      background: var(--surface); color: var(--primary); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    }
+    .cluster-link span { display: block; font-weight: 400; font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .cluster-link:hover { border-color: var(--primary); background: #eff6ff; }
+    footer {
+      margin-top: 28px; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border);
+      padding-top: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    footer a { color: var(--muted); font-weight: 600; }
+</style>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Calculator PFA vs. SRL Micro 2027","url":"https://murgionita-rgb.github.io/normacalc-2027/pfa-vs-srl-calculator-2027/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"RON"},"description":"Calculează gratuit venitul net în mână pe 2027: PFA Sistem Real (CAS 12/24, CASS max 72 salarii) vs. SRL Micro 1% cu salariat obligatoriu și impozit dividende 16%."},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cât este impozitul pe dividende și plafonul microîntreprinderii în 2027?","acceptedAnswer":{"@type":"Answer","text":"Cota de impozit pe dividende este de 16%, iar plafonul maxim al cifrei de afaceri pentru regimul de microîntreprindere (cotă unică 1% cu minimum un salariat cu normă întreagă) este de 100.000 EUR."}},{"@type":"Question","name":"La ce salariu minim se raportează plafoanele CAS și CASS pentru PFA la începutul anului 2027?","acceptedAnswer":{"@type":"Answer","text":"Plafoanele PFA (CAS la 12 și 24 de salarii minime; CASS între 6 și maximum 72 de salarii minime) se raportează la salariul minim brut de 4.325 RON valabil la 1 ianuarie 2027."}},{"@type":"Question","name":"De ce pierde SRL Micro la încasări sub 9.500 RON brut pe lună?","acceptedAnswer":{"@type":"Answer","text":"Pe SRL Micro ești obligat să menții un contract de muncă cu normă întreagă (unde dările salariale către stat consumă ~20.680 RON/an) plus contabilitate în partidă dublă (~3.600–4.800 RON/an), în timp ce pe PFA sub 103.800 RON net rămâi la pragul CAS de 12 salarii."}}]}]</script>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="brand-bar" aria-label="NormaCalc 2027 Navigation">
+      <a class="brand-name" href="https://murgionita-rgb.github.io/normacalc-2027/">NormaCalc 2027 Benchmarks</a>
+      <div class="brand-nav">
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/">Toate Calculatoarele (10)</a>
+        <a href="https://normacalc-2027.pages.dev/calc-ro-pfa-srl-2027/">PFA vs. SRL</a>
+        <a href="https://normacalc-2027.pages.dev/calc-ro-rca-energie-2027/">RCA &amp; Gaze</a>
+        <a href="https://normacalc-2027.pages.dev/quiz-b2b-ai-saas-2027/">B2B SaaS Quiz</a>
+      </div>
+    </nav>
+
+    <div class="disclosure" role="note"><strong>Notă de Transparență și Parteneriat Comercial:</strong> Acest calculator rulează 100% local în browserul tău (0 cookie-uri de tracking). Dacă accesezi simulatoarele extinse sau ofertele partenerilor prin linkurile către <a href="https://normacalc-2027.pages.dev/affiliate-disclosure/">normacalc-2027.pages.dev</a>, putem primi un comision de recomandare fără niciun cost suplimentar pentru tine. Rezultatele sunt estimări informative bazate pe legislația și tarifele publice 2026–2027 și nu înlocuiesc consultanța fiscală sau juridică autorizată.</div>
+
+    <header>
+      <h1>Calculator PFA vs. SRL Micro în 2027: Pragul Exact După Impozitul pe Dividende de 16% și Salariul Minim 4.325 RON</h1>
+    </header>
+
+    <div class="aeo-box">
+      <strong>Sinteză Verificată 2027:</strong> În 2027, cu impozitul pe dividende de 16%, salariul minim brut de referință de 4.325 RON și obligativitatea unui salariat cu normă întreagă pe microîntreprindere (cotă 1% sub plafonul de 100.000 EUR), PFA-ul în sistem real rămâne mai profitabil net decât SRL-ul sub 115.000 RON/an brut, în timp ce SRL-ul preia avantajul peste 240.000 RON/an.
+    </div>
+
+    <section class="card" aria-label="Calculator PFA vs. SRL Micro 2027">
+      <div class="grid">
+        <div>
+      <div class="field">
+        <label for="c1-gross"><span>Venit Brut Anual Facturat</span><span id="c1-gross-v">108.000 RON</span></label>
+        <input type="range" id="c1-gross" min="60000" max="540000" step="12000" value="108000">
+      </div>
+      <div class="field">
+        <label for="c1-exp"><span>Cheltuieli Deductibile (fără salariat)</span><span id="c1-exp-v">10.800 RON</span></label>
+        <input type="range" id="c1-exp" min="0" max="120000" step="3000" value="10800">
+      </div>
+      <div class="field">
+        <label for="c1-acc">Cost Contabilitate SRL Anual</label>
+        <select id="c1-acc">
+          <option value="0">Fără cost contabilitate inclus în comparație (0 RON)</option>
+          <option value="4200" selected>Contabilitate SRL standard (~350 RON/lună = 4.200 RON/an)</option>
+          <option value="6000">Contabilitate SRL + salarizare (~500 RON/lună = 6.000 RON/an)</option>
+        </select>
+      </div></div>
+        <div class="result-box" aria-live="polite">
+          <h2>Venit Net Anual Rămas Asociatului / Titularului (2027)</h2>
+          <div class="kpi-row"><span id="r-a-lbl">Option A</span><strong id="r-a-val">-</strong></div>
+          <div class="kpi-row"><span id="r-b-lbl">Option B</span><strong id="r-b-val">-</strong></div>
+          <div class="gap-highlight" id="r-gap">-</div>
+          <a class="cta-btn" href="https://normacalc-2027.pages.dev/calc-ro-pfa-srl-2027/">Deschide Calculatorul Complet PFA vs. SRL & RO e-Factura 2027 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1.2rem;">Tabel Comparativ Verificat 2027 (Salariu Minim Brut 4.325 RON, Cheltuieli Deductibile 10%)</h2>
+      <table><thead><tr><th>Venit Brut Anual</th><th>Taxe PFA Sistem Real</th><th>Net în Mână PFA</th><th>Net Total SRL Micro 1% (fără contabil)</th><th>Verdict Practic 2027 (cu ~4.200 RON contabil SRL)</th></tr></thead><tbody>
+      <tr><td><strong>108.000 RON/an</strong> (9.000 RON/lună)</td><td>30.146 RON (CAS 12 sal. = 12.975 RON)</td><td><strong>67.054 RON</strong></td><td>65.957 RON</td><td><strong>PFA +5.297 RON/an</strong> net în plus după contabilul SRL</td></tr>
+      <tr><td><strong>240.000 RON/an</strong> (20.000 RON/lună)</td><td>64.395 RON (CAS 24 sal. = 25.950 RON)</td><td><strong>151.605 RON</strong></td><td>156.855 RON</td><td><strong>Echilibru (~1.050 RON diferență);</strong> PFA oferă acces la bani la zi</td></tr>
+      <tr><td><strong>420.000 RON/an</strong> (35.000 RON/lună)</td><td>89.181 RON (CASS plafon 72 sal. = 31.140 RON)</td><td><strong>288.819 RON</strong></td><td><strong>291.423 RON</strong></td><td><strong>SRL Micro 1%</strong> + protecție răspundere limitată (sub 100.000 EUR)</td></tr>
+    </tbody></table>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1.2rem;">Întrebări Frecvente ( Metodologie 2027 )</h2>
+      <div class="faq-item"><h3>Cât este impozitul pe dividende și plafonul microîntreprinderii în 2027?</h3><p>Cota de impozit pe dividende este de 16%, iar plafonul maxim al cifrei de afaceri pentru regimul de microîntreprindere (cotă unică 1% cu minimum un salariat cu normă întreagă) este de 100.000 EUR.</p></div><div class="faq-item"><h3>La ce salariu minim se raportează plafoanele CAS și CASS pentru PFA la începutul anului 2027?</h3><p>Plafoanele PFA (CAS la 12 și 24 de salarii minime; CASS între 6 și maximum 72 de salarii minime) se raportează la salariul minim brut de 4.325 RON valabil la 1 ianuarie 2027.</p></div><div class="faq-item"><h3>De ce pierde SRL Micro la încasări sub 9.500 RON brut pe lună?</h3><p>Pe SRL Micro ești obligat să menții un contract de muncă cu normă întreagă (unde dările salariale către stat consumă ~20.680 RON/an) plus contabilitate în partidă dublă (~3.600–4.800 RON/an), în timp ce pe PFA sub 103.800 RON net rămâi la pragul CAS de 12 salarii.</p></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1.15rem;">Alte Calculatoare și Comparatoare NormaCalc 2027</h2>
+      <div class="cluster-grid"><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/calculator-rca-kw-baar-2027/">Calculator RCA 2027 după kW & BAAR<span>Tarifele oficiale ASF pe putere motor P.2 (kW), B/IF vs. județe și pragul BAAR × 1,36.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/program-efactura-pfa-srl-2027/">Comparator Soft RO e-Factura 2027<span>ContApp (25–49 RON/lună) vs. Oblio (29 EUR/an) vs. SmartBill Gold pentru PFA și SRL.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/simulator-factura-gaze-dupa-plafonare-2027/">Simulator Factură Gaze Post-31 Martie 2027<span>Impactul expirării plafonului de 0,31 RON/kWh pe consum în mc/kWh la apartament și casă.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/cont-bancar-pfa-srl-comisioane-zero-2027/">Cont Bancar PFA & SRL cu 0 Comisioane (2027)<span>Salt Bank Business (prag 5.000 RON) vs. Revolut Business Basic vs. BT Go & ING.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/clickup-vs-notion-agency-cost-2027/">ClickUp vs. Notion Agency Cost Calculator (2027)<span>Compare 10-seat agency pricing: ClickUp Core/Business ($9–$19) vs. Notion Plus/Business ($10–$20 w/ AI).</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/freshbooks-vs-quickbooks-freelancer-calculator-2027/">FreshBooks vs. QuickBooks Freelancer Calculator (2027)<span>Spot the 6-client crossover: FreshBooks Lite ($23) & Plus ($43) vs. QuickBooks Simple Start ($38).</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/cheaper-semrush-alternative-small-agencies-2027/">Cheaper Semrush Alternatives Calculator (2027)<span>Semrush ($139–$299/mo) vs. SE Ranking Core ($103.20/mo annual) & Mangools ($29.90/mo) no-card trials.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/brevo-vs-mailchimp-10k-contacts-calculator-2027/">Brevo vs. Mailchimp 10k Contacts Calculator (2027)<span>Send-volume billing ($17–$97/mo) vs. stored-contact billing (~$110–$135/mo) at 10,000+ subscribers.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/deel-vs-remote-contractor-cost-2027/">Deel vs. Remote Contractor Cost Estimator (2027)<span>Compare Remote ($29/contractor/mo) vs. Deel ($49/contractor/mo) & $99/$325 indemnity shields.</span></a></div>
+    </section>
+
+    <section class="card" aria-label="Downloadable PDF Slide Deck">
+      <h2 style="margin-top:0;font-size:1.14rem;">[PDF] Ghidul Matematic PFA vs. SRL Micro, RO e-Factura & Conturi Business 0 Lei (2027 — 6 Slide-uri)</h2>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--muted);">Slide deck vectorial 16:9 cu tabelele complete 108.000 / 240.000 / 420.000 RON, dividende 16%, salariu minim 4.325 RON și comparativul ContApp vs. Oblio vs. SmartBill.</p>
+      <a href="https://murgionita-rgb.github.io/normacalc-2027/downloads/normacalc-2027-ghid-pfa-vs-srl-efactura.pdf" style="display:inline-block;padding:10px 16px;border:1px solid var(--primary);border-radius:8px;color:var(--primary);font-weight:700;text-decoration:none;font-size:0.9rem;background:#eff6ff;">Descarcă Ghidul Complet PDF (6 Slide-uri 16:9) →</a>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 NormaCalc Open Benchmarks. Client-side HTML5 utility (<code>0</code> cookies, <code>0</code> external scripts). Updated: 2026-12-28.</span>
+      <span>
+        <a href="https://normacalc-2027.pages.dev/">NormaCalc Portal</a> &middot;
+        <a href="https://normacalc-2027.pages.dev/affiliate-disclosure/">Affiliate Disclosure</a> &middot;
+        <a href="https://normacalc-2027.pages.dev/privacy/">Privacy Policy</a>
+      </span>
+    </footer>
+  </div>
+  <script>(function(){
+      var gEl = document.getElementById("c1-gross"), eEl = document.getElementById("c1-exp"), aEl = document.getElementById("c1-acc");
+      function fmt(n){ return Math.round(n).toLocaleString("ro-RO") + " RON"; }
+      function run(){
+        var g = Number(gEl.value), e = Math.min(Number(eEl.value), g * 0.75), acc = Number(aEl.value);
+        document.getElementById("c1-gross-v").textContent = fmt(g);
+        document.getElementById("c1-exp-v").textContent = fmt(e);
+        var mw = 4325, netBase = Math.max(0, g - e);
+        var cas = netBase >= 24*mw ? 24*mw*0.25 : (netBase >= 12*mw ? 12*mw*0.25 : 0);
+        var cass = netBase > 0 ? Math.min(72*mw*0.10, Math.max(6*mw*0.10, netBase*0.10)) : 0;
+        var pfaTax = Math.max(0, netBase - cas - cass) * 0.10;
+        var pfaNet = netBase - cas - cass - pfaTax;
+        var empCost = Math.round(mw * 1.0225 * 12), empNet = 2699 * 12;
+        var isMicro = g <= 500000;
+        var corpTax = isMicro ? g * 0.01 : Math.max(0, g - e - acc - empCost) * 0.16;
+        var grossDiv = Math.max(0, g - e - acc - empCost - corpTax);
+        var netDivPreCass = grossDiv * 0.84;
+        var divCass = netDivPreCass >= 24*mw ? 24*mw*0.10 : (netDivPreCass >= 12*mw ? 12*mw*0.10 : (netDivPreCass >= 6*mw ? 6*mw*0.10 : 0));
+        var srlNet = empNet + Math.max(0, netDivPreCass - divCass);
+        document.getElementById("r-a-lbl").textContent = "PFA Sistem Real (CAS " + (cas===25950?"24":"12/0") + " sal.)";
+        document.getElementById("r-a-val").textContent = fmt(pfaNet);
+        document.getElementById("r-b-lbl").textContent = (isMicro ? "SRL Micro 1%" : "SRL Profit 16%") + " + Salariu Net + Dividende";
+        document.getElementById("r-b-val").textContent = fmt(srlNet);
+        var diff = Math.abs(pfaNet - srlNet);
+        document.getElementById("r-gap").textContent = (pfaNet >= srlNet ? "PFA câștigă net cu +" : "SRL câștigă net cu +") + fmt(diff) + "/an";
+      }
+      [gEl, eEl, aEl].forEach(function(x){ x.addEventListener("input", run); x.addEventListener("change", run); });
+      run();})();</script>
+</body>
+</html>
