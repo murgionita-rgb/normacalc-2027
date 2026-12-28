@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopify vs. WooCommerce Total Transaction & Platform Fee Calculator (2027) — Basic, Grow & 3rd-Party Penalties</title>
+  <meta name="description" content="Calculate 12-month ecommerce TCO in 2027: Shopify Basic ($39/mo, 2.9%+30c) and Grow ($105/mo, 2.7%+30c) + 2% external gateway fees vs. WooCommerce + Stripe ($0 penalty).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://murgionita-rgb.github.io/normacalc-2027/shopify-vs-woocommerce-total-transaction-fee-calculator-2027/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 52px; }
+    .brand-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-name { font-weight: 800; font-size: 1.08rem; color: var(--primary); text-decoration: none; }
+    .brand-nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
+    .brand-nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .brand-nav a:hover { color: var(--primary); text-decoration: underline; }
+    .disclosure {
+      background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text);
+      padding: 12px 14px; border-radius: 10px; font-size: 0.87rem; margin-bottom: 18px;
+    }
+    .disclosure a { color: var(--warn-text); font-weight: 600; }
+    header h1 { font-size: 1.66rem; margin: 0 0 10px; letter-spacing: -0.02em; line-height: 1.28; }
+    .aeo-box {
+      background: #eff6ff; border-left: 4px solid var(--primary); padding: 13px 16px;
+      border-radius: 8px; margin-bottom: 20px; font-size: 0.95rem; color: #1e3a8a;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); margin-bottom: 22px;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } header h1 { font-size: 1.35rem; } }
+    .field { margin-bottom: 15px; }
+    .field label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    select {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.92rem; background: #ffffff; color: var(--text);
+    }
+    .result-box { background: var(--ok-bg); border: 1px solid var(--ok-border); border-radius: 10px; padding: 16px; }
+    .result-box h2 { margin: 0 0 10px; font-size: 1.1rem; color: var(--ok-text); }
+    .kpi-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(16,185,129,0.22); font-size: 0.92rem; gap: 10px; }
+    .kpi-row:last-of-type { border-bottom: none; }
+    .gap-highlight { margin-top: 12px; padding: 10px 12px; background: #ffffff; border-radius: 8px; font-weight: 700; color: var(--ok-text); font-size: 0.96rem; }
+    .cta-btn {
+      display: inline-block; margin-top: 14px; width: 100%; text-align: center;
+      background: var(--primary); color: #ffffff; text-decoration: none;
+      font-weight: 600; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem;
+    }
+    .cta-btn:hover { background: var(--primary-hover); }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--text); }
+    .faq-item p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .cluster-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+    @media (max-width: 680px) { .cluster-grid { grid-template-columns: 1fr; } }
+    .cluster-link {
+      display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 9px;
+      background: var(--surface); color: var(--primary); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    }
+    .cluster-link span { display: block; font-weight: 400; font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .cluster-link:hover { border-color: var(--primary); background: #eff6ff; }
+    footer {
+      margin-top: 28px; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border);
+      padding-top: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    footer a { color: var(--muted); font-weight: 600; }
+</style>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Shopify vs. WooCommerce Total Fee Calculator (2027)","url":"https://murgionita-rgb.github.io/normacalc-2027/shopify-vs-woocommerce-total-transaction-fee-calculator-2027/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate 12-month ecommerce TCO in 2027: Shopify Basic ($39/mo, 2.9%+30c) and Grow ($105/mo, 2.7%+30c) + 2% external gateway fees vs. WooCommerce + Stripe ($0 penalty)."},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When does upgrading from Shopify Basic ($29 annual) to Shopify Grow ($79 annual) pay for itself?","acceptedAnswer":{"@type":"Answer","text":"The $50/month subscription jump saves 0.2% on Shopify Payments card rates (2.9% down to 2.7%), so upgrading breaks even right around $25,000/month in online credit card sales (or $5,000/month if paying external gateway fees)."}},{"@type":"Question","name":"Does WooCommerce charge any percentage fee if I use standalone Stripe or a local payment gateway?","acceptedAnswer":{"@type":"Answer","text":"No. WooCommerce is open-source software and levies 0% platform transaction fees regardless of which payment processor you connect."}},{"@type":"Question","name":"Why do many stores under $20k/month still prefer Shopify over WooCommerce?","acceptedAnswer":{"@type":"Answer","text":"When using native Shopify Payments (avoiding the 2% penalty), the annual cost gap versus quality managed WordPress hosting + paid plugins is under $200–$300/year, while Shopify handles PCI compliance, CDN speed, and checkout uptime automatically."}}]}]</script>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="brand-bar" aria-label="NormaCalc 2027 Navigation">
+      <a class="brand-name" href="https://murgionita-rgb.github.io/normacalc-2027/">NormaCalc 2027 Benchmarks</a>
+      <div class="brand-nav">
+        <a href="https://murgionita-rgb.github.io/normacalc-2027/">All Benchmarks (15)</a>
+        <a href="https://normacalc-2027.pages.dev/calc-us-tax-freelance-2027/">US 1099 Tax</a>
+        <a href="https://normacalc-2027.pages.dev/calc-us-hvac-heatpump-rebate-2027/">US HVAC Rebates</a>
+        <a href="https://normacalc-2027.pages.dev/quiz-b2b-ai-saas-2027/">B2B SaaS Quiz</a>
+      </div>
+    </nav>
+
+    <div class="disclosure" role="note"><strong>Transparency &amp; Commercial Disclosure:</strong> This calculator runs 100% client-side in your browser with zero tracking cookies. If you explore full interactive diagnostics or partner offers via links to <a href="https://normacalc-2027.pages.dev/affiliate-disclosure/">normacalc-2027.pages.dev</a>, we may earn a referral commission at no additional cost to you. Estimates are based on verified public 2026–2027 tariffs and IRS/DOE rules and do not constitute certified CPA, tax, or engineering advice.</div>
+
+    <header><h1>Shopify vs. WooCommerce Total Fee Calculator (2027): Subscription, Card Processing & 2% Gateway Penalty Math</h1></header>
+
+    <div class="aeo-box"><strong>2027 Verified Summary:</strong> In 2027, Shopify Basic costs $39/month ($29/month billed yearly) with 2.9% + 30¢ card processing via Shopify Payments, plus an extra 2.0% penalty if you use an external payment gateway (1.0% on Grow at $105/month). WooCommerce software is $0 with 0% platform gateway penalties alongside standard 2.9% + 30¢ Stripe rates, trading SaaS fees for $25–$85/month managed hosting.</div>
+
+    <section class="card" aria-label="Shopify vs. WooCommerce Total Fee Calculator (2027)">
+      <div class="grid">
+        <div>
+      <div class="field">
+        <label for="c15-gmv"><span>Monthly Online Store Sales (GMV)</span><span id="c15-gmv-v">$15,000 / mo</span></label>
+        <input type="range" id="c15-gmv" min="2000" max="120000" step="2000" value="15000">
+      </div>
+      <div class="field">
+        <label for="c15-gw">Payment Gateway Setup</label>
+        <select id="c15-gw">
+          <option value="native" selected>Native Shopify Payments vs. WooCommerce Stripe (0% gateway penalty)</option>
+          <option value="ext">External 3rd-Party Gateway (+2.0% Shopify Basic / +1.0% Grow Penalty vs. 0% Woo)</option>
+        </select>
+      </div></div>
+        <div class="result-box" aria-live="polite">
+          <h2>12-Month Platform + Hosting + Payment Processing Total</h2>
+          <div class="kpi-row"><span id="r-a-lbl">Option A</span><strong id="r-a-val">-</strong></div>
+          <div class="kpi-row"><span id="r-b-lbl">Option B</span><strong id="r-b-val">-</strong></div>
+          <div class="gap-highlight" id="r-gap">-</div>
+          <a class="cta-btn" href="https://normacalc-2027.pages.dev/quiz-b2b-ai-saas-2027/">Compare E-Commerce Stack Trials & $1 Intro Offers →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1.2rem;">Verified 2027 Shopify vs. WooCommerce Fee Schedule</h2>
+      <table><thead><tr><th>Cost Layer</th><th>Shopify Basic</th><th>Shopify Grow / Advanced</th><th>WooCommerce + Stripe</th></tr></thead><tbody>
+      <tr><td><strong>Base Subscription / Hosting</strong></td><td>$39/mo ($29/mo annual; $1 intro trial)</td><td>Grow: $105/mo ($79 annual) · Adv: $399/mo</td><td>$0 core + ~$25–$85/mo managed hosting</td></tr>
+      <tr><td><strong>US Online Card Rate</strong></td><td>2.9% + 30¢ (Shopify Payments)</td><td>Grow: 2.7% + 30¢ · Adv: 2.5% + 30¢</td><td>2.9% + 30¢ (Stripe / WooPayments)</td></tr>
+      <tr><td><strong>3rd-Party Gateway Penalty</strong></td><td><strong>+2.0% extra per sale</strong></td><td>Grow: <strong>+1.0%</strong> · Adv: <strong>+0.6%</strong></td><td><strong>0.0% ($0 platform surcharge)</strong></td></tr>
+    </tbody></table>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1.2rem;">Frequently Asked Questions (2027 Pricing &amp; Rules)</h2>
+      <div class="faq-item"><h3>When does upgrading from Shopify Basic ($29 annual) to Shopify Grow ($79 annual) pay for itself?</h3><p>The $50/month subscription jump saves 0.2% on Shopify Payments card rates (2.9% down to 2.7%), so upgrading breaks even right around $25,000/month in online credit card sales (or $5,000/month if paying external gateway fees).</p></div><div class="faq-item"><h3>Does WooCommerce charge any percentage fee if I use standalone Stripe or a local payment gateway?</h3><p>No. WooCommerce is open-source software and levies 0% platform transaction fees regardless of which payment processor you connect.</p></div><div class="faq-item"><h3>Why do many stores under $20k/month still prefer Shopify over WooCommerce?</h3><p>When using native Shopify Payments (avoiding the 2% penalty), the annual cost gap versus quality managed WordPress hosting + paid plugins is under $200–$300/year, while Shopify handles PCI compliance, CDN speed, and checkout uptime automatically.</p></div>
+    </section>
+
+    <section class="card" aria-label="Downloadable PDF Slide Deck">
+      <h2 style="margin-top:0;font-size:1.14rem;">[PDF] 2027 B2B &amp; AI SaaS Total Cost of Ownership (TCO) Audit Deck (6 Executive Slides)</h2>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--muted);">Printable 16:9 vector executive summary covering key 2027 software, billing, and remote contractor crossovers.</p>
+      <a href="https://murgionita-rgb.github.io/normacalc-2027/downloads/normacalc-2027-b2b-ai-saas-cost-audit-deck.pdf" style="display:inline-block;padding:10px 16px;border:1px solid var(--primary);border-radius:8px;color:var(--primary);font-weight:700;text-decoration:none;font-size:0.9rem;background:#eff6ff;">Download Full 6-Slide 2027 Audit Deck (PDF) →</a>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1.15rem;">Explore All 15 NormaCalc 2027 Open Cost Benchmarks</h2>
+      <div class="cluster-grid"><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/pfa-vs-srl-calculator-2027/">Calculator PFA vs. SRL Micro 2027<span>Dividende 16%, plafon micro 100.000 EUR, CAS 12/24 și CASS 6..72 salarii (4.325 RON).</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/calculator-rca-kw-baar-2027/">Calculator RCA 2027 după kW & BAAR<span>Tarifele oficiale ASF pe putere motor P.2 (kW), B/IF vs. județe și pragul BAAR × 1,36.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/program-efactura-pfa-srl-2027/">Comparator Soft RO e-Factura 2027<span>ContApp (25–49 RON/lună) vs. Oblio (29 EUR/an) vs. SmartBill Gold pentru PFA și SRL.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/simulator-factura-gaze-dupa-plafonare-2027/">Simulator Factură Gaze Post-31 Martie 2027<span>Impactul expirării plafonului de 0,31 RON/kWh pe consum în mc/kWh la apartament și casă.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/cont-bancar-pfa-srl-comisioane-zero-2027/">Cont Bancar PFA & SRL cu 0 Comisioane (2027)<span>Salt Bank Business (prag 5.000 RON) vs. Revolut Business Basic vs. BT Go & ING.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/clickup-vs-notion-agency-cost-2027/">ClickUp vs. Notion Agency Cost Calculator (2027)<span>Compare 10-seat agency pricing: ClickUp Core/Business ($9–$19) vs. Notion Plus/Business ($10–$20 w/ AI).</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/freshbooks-vs-quickbooks-freelancer-calculator-2027/">FreshBooks vs. QuickBooks Freelancer Calculator (2027)<span>Spot the 6-client crossover: FreshBooks Lite ($23) & Plus ($43) vs. QuickBooks Simple Start ($38).</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/cheaper-semrush-alternative-small-agencies-2027/">Cheaper Semrush Alternatives Calculator (2027)<span>Semrush ($139–$299/mo) vs. SE Ranking Core ($103.20/mo annual) & Mangools ($29.90/mo) no-card trials.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/brevo-vs-mailchimp-10k-contacts-calculator-2027/">Brevo vs. Mailchimp 10k Contacts Calculator (2027)<span>Send-volume billing ($17–$97/mo) vs. stored-contact billing (~$110–$135/mo) at 10,000+ subscribers.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/deel-vs-remote-contractor-cost-2027/">Deel vs. Remote Contractor Cost Estimator (2027)<span>Compare Remote ($29/contractor/mo) vs. Deel ($49/contractor/mo) & $99/$325 indemnity shields.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/1099-vs-s-corp-tax-savings-calculator-2027/">1099 vs. S-Corp Tax Savings Calculator (2027)<span>Model 15.3% SE tax ($192,300 SS cap) vs. S-Corp reasonable W-2 salary + payroll overhead.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/turbotax-vs-freetaxusa-vs-taxslayer-self-employed-2027/">TurboTax vs. FreeTaxUSA vs. TaxSlayer 1099 Calculator (2027)<span>Compare Schedule C federal + state filing costs ($15.99 vs. $114.98 vs. $168+).</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/wise-vs-revolut-business-fx-fee-calculator-2027/">Wise vs. Revolut Business FX Fee Calculator (2027)<span>Compare $0/mo mid-market FX fees vs. tiered FX allowances, 0.6% overage & 1% weekend markups.</span></a><a class="cluster-link" href="https://murgionita-rgb.github.io/normacalc-2027/furnace-replacement-vs-heat-pump-cost-estimator-2027/">Furnace vs. Cold-Climate Heat Pump Cost Estimator (2027)<span>Compare installed costs, post-25C state/utility rebates, and spark-vs-gas winter bills.</span></a></div>
+    </section>
+
+    <footer>
+      <span>&copy; 2027 NormaCalc Open Benchmarks. Client-side HTML5 utility (<code>0</code> cookies, <code>0</code> external scripts). Updated: 2026-12-28.</span>
+      <span>
+        <a href="https://normacalc-2027.pages.dev/">NormaCalc Portal</a> &middot;
+        <a href="https://normacalc-2027.pages.dev/affiliate-disclosure/">Affiliate Disclosure</a> &middot;
+        <a href="https://normacalc-2027.pages.dev/privacy/">Privacy Policy</a>
+      </span>
+    </footer>
+  </div>
+  <script>(function(){
+      var gEl = document.getElementById("c15-gmv"), wEl = document.getElementById("c15-gw");
+      function run(){
+        var gmv = Number(gEl.value), isExt = wEl.value === "ext";
+        document.getElementById("c15-gmv-v").textContent = "$" + gmv.toLocaleString("en-US") + " / mo";
+        var orders = Math.max(1, Math.round(gmv / 75));
+        // Auto-pick best Shopify tier (Basic $29 annual vs Grow $79 annual)
+        var shBasicMo = 29 + gmv * (0.029 + (isExt ? 0.02 : 0)) + orders * 0.30 + 45; // +$45 avg essential apps
+        var shGrowMo = 79 + gmv * (0.027 + (isExt ? 0.01 : 0)) + orders * 0.30 + 45;
+        var shMo = Math.min(shBasicMo, shGrowMo);
+        var shTier = shGrowMo < shBasicMo ? "Shopify Grow" : "Shopify Basic";
+        var wooMo = 45 + gmv * 0.029 + orders * 0.30 + 20; // $45 managed WP hosting + $20 paid plugin avg
+        var shYr = Math.round(shMo * 12), wooYr = Math.round(wooMo * 12);
+        document.getElementById("r-a-lbl").textContent = shTier + " (Annual Plan + Apps + Card" + (isExt?" + Penalty":"") + ")";
+        document.getElementById("r-a-val").textContent = "$" + shYr.toLocaleString("en-US") + "/yr";
+        document.getElementById("r-b-lbl").textContent = "WooCommerce + Stripe (Hosting + 2.9%+30¢, 0% Penalty)";
+        document.getElementById("r-b-val").textContent = "$" + wooYr.toLocaleString("en-US") + "/yr";
+        var diff = Math.abs(shYr - wooYr);
+        document.getElementById("r-gap").textContent = (wooYr <= shYr ? "WooCommerce saves ~$" : shTier + " saves ~$") + diff.toLocaleString("en-US") + "/yr (Shopify wins on zero server maintenance if using Shopify Payments)";
+      }
+      [gEl, wEl].forEach(function(x){ x.addEventListener("input", run); x.addEventListener("change", run); });
+      run();})();</script>
+</body>
+</html>

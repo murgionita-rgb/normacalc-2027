@@ -1,27 +1,29 @@
-# NormaCalc 2027 — Open B2B SaaS, Fiscal & Energy Cost Benchmarks (11-Page Suite)
+# NormaCalc 2027 — Open B2B SaaS, Tax & Energy Cost Benchmarks (16-Page Suite)
 
-Open-source client-side HTML5 + Vanilla JavaScript benchmark calculators comparing verified 2026–2027 B2B software pricing tiers and Romanian small-business fiscal, insurance, and utility thresholds (`0` tracking cookies, `0` external JavaScript dependencies).
+Open-source client-side HTML5 + Vanilla JavaScript benchmark calculators comparing verified 2026–2027 B2B software pricing tiers, US self-employed tax/HVAC economics, and Romanian small-business thresholds (`0` tracking cookies, `0` external JavaScript dependencies).
 
 - **Live GitHub Pages Hub:** [NormaCalc 2027 Open Benchmarks Hub](https://murgionita-rgb.github.io/normacalc-2027/)
-- **Full NormaCalc 2027 Interactive Suite:** [NormaCalc 2027 Main Portal](https://normacalc-2027.pages.dev/) · [Calculator PFA vs. SRL 2027](https://normacalc-2027.pages.dev/calc-ro-pfa-srl-2027/) · [Simulator RCA & Gaze 2027](https://normacalc-2027.pages.dev/calc-ro-rca-energie-2027/) · [30-Second B2B & AI SaaS Diagnostic](https://normacalc-2027.pages.dev/quiz-b2b-ai-saas-2027/)
+- **Full NormaCalc 2027 Interactive Suite:** [Main Portal](https://normacalc-2027.pages.dev/) · [US 1099 vs. S-Corp Tax Calculator](https://normacalc-2027.pages.dev/calc-us-tax-freelance-2027/) · [US Furnace vs. Heat Pump Rebate Simulator](https://normacalc-2027.pages.dev/calc-us-hvac-heatpump-rebate-2027/) · [30-Second B2B & AI SaaS Diagnostic](https://normacalc-2027.pages.dev/quiz-b2b-ai-saas-2027/) · [RO PFA vs. SRL 2027](https://normacalc-2027.pages.dev/calc-ro-pfa-srl-2027/) · [RO RCA & Natural Gas 2027](https://normacalc-2027.pages.dev/calc-ro-rca-energie-2027/)
 
 ---
 
-## 10 Dedicated Single-Purpose 2027 Benchmark Calculators
+## 15 Dedicated Single-Purpose 2027 Benchmark Calculators
 
-### Romanian Fiscal, Insurance & Utility Benchmarks (`ro-RO`)
-1. [Calculator PFA vs. SRL Micro 2027 (Dividende 16% & Plafon 100.000 EUR)](https://murgionita-rgb.github.io/normacalc-2027/pfa-vs-srl-calculator-2027/)
-2. [Calculator RCA 2027 după Puterea în kW (P.2 Talon) & Pragul BAAR (1,36)](https://murgionita-rgb.github.io/normacalc-2027/calculator-rca-kw-baar-2027/)
-3. [Comparator Cost Real RO e-Factura 2027: ContApp vs. Oblio vs. SmartBill](https://murgionita-rgb.github.io/normacalc-2027/program-efactura-pfa-srl-2027/)
-4. [Simulator Factură Gaze După 31 Martie 2027 (Expirare Plafon 0,31 RON/kWh)](https://murgionita-rgb.github.io/normacalc-2027/simulator-factura-gaze-dupa-plafonare-2027/)
-5. [Comparator Cont Bancar PFA & SRL cu 0 Comisioane 2027 (Salt vs. Revolut vs. BT Go)](https://murgionita-rgb.github.io/normacalc-2027/cont-bancar-pfa-srl-comisioane-zero-2027/)
-
-### Global B2B & AI SaaS TCO Calculators (`en-US`)
-6. [ClickUp vs. Notion Agency Cost Calculator (2027 Per-Seat & AI Pricing)](https://murgionita-rgb.github.io/normacalc-2027/clickup-vs-notion-agency-cost-2027/)
-7. [FreshBooks vs. QuickBooks Freelancer Pricing Calculator (6-Client Crossover)](https://murgionita-rgb.github.io/normacalc-2027/freshbooks-vs-quickbooks-freelancer-calculator-2027/)
-8. [Cheaper Semrush Alternatives for Small Agencies (2027 Cost & No-Card Trials)](https://murgionita-rgb.github.io/normacalc-2027/cheaper-semrush-alternative-small-agencies-2027/)
-9. [Brevo vs. Mailchimp Pricing Calculator for 10,000 Contacts (Send Volume vs. List Tier)](https://murgionita-rgb.github.io/normacalc-2027/brevo-vs-mailchimp-10k-contacts-calculator-2027/)
-10. [Deel vs. Remote Contractor Cost Estimator ($49 vs. $29 Per Active Contractor)](https://murgionita-rgb.github.io/normacalc-2027/deel-vs-remote-contractor-cost-2027/)
+1. [Calculator PFA vs. SRL Micro 2027](https://murgionita-rgb.github.io/normacalc-2027/pfa-vs-srl-calculator-2027/) — Dividende 16%, plafon micro 100.000 EUR, CAS 12/24 și CASS 6..72 salarii (4.325 RON).
+2. [Calculator RCA 2027 după kW & BAAR](https://murgionita-rgb.github.io/normacalc-2027/calculator-rca-kw-baar-2027/) — Tarifele oficiale ASF pe putere motor P.2 (kW), B/IF vs. județe și pragul BAAR × 1,36.
+3. [Comparator Soft RO e-Factura 2027](https://murgionita-rgb.github.io/normacalc-2027/program-efactura-pfa-srl-2027/) — ContApp (25–49 RON/lună) vs. Oblio (29 EUR/an) vs. SmartBill Gold pentru PFA și SRL.
+4. [Simulator Factură Gaze Post-31 Martie 2027](https://murgionita-rgb.github.io/normacalc-2027/simulator-factura-gaze-dupa-plafonare-2027/) — Impactul expirării plafonului de 0,31 RON/kWh pe consum în mc/kWh la apartament și casă.
+5. [Cont Bancar PFA & SRL cu 0 Comisioane (2027)](https://murgionita-rgb.github.io/normacalc-2027/cont-bancar-pfa-srl-comisioane-zero-2027/) — Salt Bank Business (prag 5.000 RON) vs. Revolut Business Basic vs. BT Go & ING.
+6. [ClickUp vs. Notion Agency Cost Calculator (2027)](https://murgionita-rgb.github.io/normacalc-2027/clickup-vs-notion-agency-cost-2027/) — Compare 10-seat agency pricing: ClickUp Core/Business ($9–$19) vs. Notion Plus/Business ($10–$20 w/ AI).
+7. [FreshBooks vs. QuickBooks Freelancer Calculator (2027)](https://murgionita-rgb.github.io/normacalc-2027/freshbooks-vs-quickbooks-freelancer-calculator-2027/) — Spot the 6-client crossover: FreshBooks Lite ($23) & Plus ($43) vs. QuickBooks Simple Start ($38).
+8. [Cheaper Semrush Alternatives Calculator (2027)](https://murgionita-rgb.github.io/normacalc-2027/cheaper-semrush-alternative-small-agencies-2027/) — Semrush ($139–$299/mo) vs. SE Ranking Core ($103.20/mo annual) & Mangools ($29.90/mo) no-card trials.
+9. [Brevo vs. Mailchimp 10k Contacts Calculator (2027)](https://murgionita-rgb.github.io/normacalc-2027/brevo-vs-mailchimp-10k-contacts-calculator-2027/) — Send-volume billing ($17–$97/mo) vs. stored-contact billing (~$110–$135/mo) at 10,000+ subscribers.
+10. [Deel vs. Remote Contractor Cost Estimator (2027)](https://murgionita-rgb.github.io/normacalc-2027/deel-vs-remote-contractor-cost-2027/) — Compare Remote ($29/contractor/mo) vs. Deel ($49/contractor/mo) & $99/$325 indemnity shields.
+11. [1099 vs. S-Corp Tax Savings Calculator (2027)](https://murgionita-rgb.github.io/normacalc-2027/1099-vs-s-corp-tax-savings-calculator-2027/) — Model 15.3% SE tax ($192,300 SS cap) vs. S-Corp reasonable W-2 salary + payroll overhead.
+12. [TurboTax vs. FreeTaxUSA vs. TaxSlayer 1099 Calculator (2027)](https://murgionita-rgb.github.io/normacalc-2027/turbotax-vs-freetaxusa-vs-taxslayer-self-employed-2027/) — Compare Schedule C federal + state filing costs ($15.99 vs. $114.98 vs. $168+).
+13. [Wise vs. Revolut Business FX Fee Calculator (2027)](https://murgionita-rgb.github.io/normacalc-2027/wise-vs-revolut-business-fx-fee-calculator-2027/) — Compare $0/mo mid-market FX fees vs. tiered FX allowances, 0.6% overage & 1% weekend markups.
+14. [Furnace vs. Cold-Climate Heat Pump Cost Estimator (2027)](https://murgionita-rgb.github.io/normacalc-2027/furnace-replacement-vs-heat-pump-cost-estimator-2027/) — Compare installed costs, post-25C state/utility rebates, and spark-vs-gas winter bills.
+15. [Shopify vs. WooCommerce Total Fee Calculator (2027)](https://murgionita-rgb.github.io/normacalc-2027/shopify-vs-woocommerce-total-transaction-fee-calculator-2027/) — Compare Shopify Basic/Grow/Advanced card + 2% gateway fees vs. WooCommerce + Stripe.
 
 ---
 
@@ -35,4 +37,4 @@ Open-source client-side HTML5 + Vanilla JavaScript benchmark calculators compari
 
 ## Transparency & Legal Notice
 
-All calculators are provided free of charge for educational and financial modeling purposes and do not replace advice from a certified public accountant, tax advisor, or licensed insurance broker. Full commercial disclosure and privacy details are published at [NormaCalc Affiliate Disclosure](https://normacalc-2027.pages.dev/affiliate-disclosure/) and [NormaCalc Privacy Policy](https://normacalc-2027.pages.dev/privacy/).
+All calculators are provided free of charge for educational and financial modeling purposes and do not replace advice from a certified public accountant, tax advisor, engineer, or licensed insurance broker. Full commercial disclosure and privacy details are published at [NormaCalc Affiliate Disclosure](https://normacalc-2027.pages.dev/affiliate-disclosure/) and [NormaCalc Privacy Policy](https://normacalc-2027.pages.dev/privacy/).
